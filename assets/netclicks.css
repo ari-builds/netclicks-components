@@ -384,6 +384,8 @@ button { color: inherit; }
 .nc-contact-bar .nc-button { min-height: 46px; padding: 10px 17px; font-size: 13px; }
 .nc-contact-bar .nc-button svg { width: 17px; height: 17px; flex: 0 0 auto; }
 .nc-contact-bar [aria-disabled="true"] { opacity: 0.55; }
+.demo-config-note { max-width: 600px; margin: 18px auto 0; }
+.demo-config-note code { padding: 2px 5px; background: var(--nc-paper-2); border-radius: 5px; }
 .nc-contact-bar__note { position: absolute; right: 18px; bottom: calc(100% + 8px); max-width: 300px; padding: 9px 11px; background: var(--nc-ink); color: var(--nc-white); border-radius: 10px; }
 .nc-contact-bar__note code { background: rgba(255, 255, 255, 0.14); color: var(--nc-white); }
 

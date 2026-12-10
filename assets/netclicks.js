@@ -131,7 +131,12 @@
         else showStep(current + 1);
       });
       back.addEventListener('click', () => showStep(current - 1));
-      form.addEventListener('submit', (event) => { event.preventDefault(); finish(); });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!validate(steps[current])) return;
+        if (current === steps.length - 1) finish();
+        else showStep(current + 1);
+      });
       copyButton.addEventListener('click', async () => {
         let copied = false;
         try {
@@ -169,15 +174,16 @@
       if (!phone) {
         [call, text].forEach((link) => {
           link.setAttribute('aria-disabled', 'true');
+          link.setAttribute('title', 'Add data-nc-phone to enable this button');
           link.removeAttribute('href');
           link.addEventListener('click', (event) => event.preventDefault());
         });
-        note.hidden = false;
+        if (note) note.hidden = true;
         return;
       }
       call.href = `tel:${phone}`;
       text.href = `sms:${phone}?&body=${encodeURIComponent('Hi, I have a question about my project.')}`;
-      note.hidden = true;
+      if (note) note.hidden = true;
     });
   }
 
@@ -205,7 +211,7 @@
       };
 
       const calculate = () => {
-        const count = Math.max(1, Math.round(numberOf(quantity, 1)));
+        const count = Math.max(1, Math.min(9999, Math.round(numberOf(quantity, 1))));
         const unitRate = Math.max(0, numberOf(rate, 0));
         const extraCost = Math.max(0, numberOf(extras, 0));
         const amount = (count * unitRate) + extraCost;
