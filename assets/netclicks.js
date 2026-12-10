@@ -250,6 +250,70 @@
     });
   }
 
+  function initReviews() {
+    document.querySelectorAll('[data-nc-reviews]').forEach((section) => {
+      const dataNode = section.querySelector('[data-nc-review-data]');
+      const list = section.querySelector('[data-nc-review-list]');
+      const empty = section.querySelector('[data-nc-review-empty]');
+      const count = section.querySelector('[data-nc-review-count]');
+      if (!dataNode || !list || !empty || !count) return;
+
+      let supplied = [];
+      try { supplied = JSON.parse(dataNode.textContent); } catch { supplied = []; }
+      if (!Array.isArray(supplied)) supplied = [];
+      const valid = supplied.filter((review) => {
+        if (!review || typeof review.text !== 'string' || typeof review.name !== 'string' || typeof review.url !== 'string') return false;
+        if (!review.text.trim() || !review.name.trim()) return false;
+        try {
+          const url = new URL(review.url);
+          return url.protocol === 'https:' || url.protocol === 'http:';
+        } catch { return false; }
+      });
+
+      valid.forEach((review) => {
+        const card = document.createElement('figure');
+        card.className = 'nc-review-card';
+        const quote = document.createElement('blockquote');
+        quote.textContent = review.text.trim();
+        const caption = document.createElement('figcaption');
+        const source = document.createElement('a');
+        source.href = review.url;
+        source.target = '_blank';
+        source.rel = 'noopener';
+        source.textContent = review.name.trim();
+        caption.append('Review by ', source, ' · Original source');
+        card.append(quote, caption);
+        list.appendChild(card);
+      });
+      empty.hidden = valid.length > 0;
+      count.textContent = `${valid.length} shown`;
+    });
+  }
+
+  function initMaps() {
+    document.querySelectorAll('[data-nc-map]').forEach((map) => {
+      const lat = Number.parseFloat(map.dataset.lat);
+      const lon = Number.parseFloat(map.dataset.lon);
+      const span = Number.parseFloat(map.dataset.span) || 0.18;
+      const frame = map.querySelector('iframe');
+      const link = map.querySelector('[data-nc-map-link]');
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || !frame || !link) return;
+      const bbox = `${lon - span},${lat - (span / 2)},${lon + span},${lat + (span / 2)}`;
+      frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${encodeURIComponent(`${lat},${lon}`)}`;
+      link.href = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(lat)}&mlon=${encodeURIComponent(lon)}#map=12/${encodeURIComponent(lat)}/${encodeURIComponent(lon)}`;
+    });
+  }
+
+  function initGoogleSources() {
+    document.querySelectorAll('[data-nc-google]').forEach((link) => {
+      const source = link.dataset.source?.trim() || window.location.hostname;
+      if (!source) return;
+      const url = new URL('https://www.google.com/preferences/source');
+      url.searchParams.set('q', source);
+      link.href = url.toString();
+    });
+  }
+
   function initReveals() {
     const items = document.querySelectorAll('.nc-reveal');
     if (!items.length || reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -274,6 +338,9 @@
     initContactBars();
     initEstimators();
     initComparisons();
+    initReviews();
+    initMaps();
+    initGoogleSources();
     initReveals();
   }
 

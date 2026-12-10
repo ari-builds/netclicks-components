@@ -249,7 +249,94 @@
         <figcaption>Original demo artwork, not client work. Replace both SVG files with your own aligned WebP or JPG images.</figcaption>
       </figure>
     </section>
+    <section class="demo-section" id="reviews" aria-labelledby="reviews-title" data-nc-reviews>
+      <div class="demo-section__copy nc-reveal">
+        <p class="nc-kicker">06 / REVIEW STRIP</p>
+        <div class="demo-section__heading">
+          <h2 id="reviews-title">Real words. Real sources.</h2>
+          <p>This slot renders only reviews with text, a name, and a source URL. It ships empty on purpose. Add your own verified reviews in the JSON block.</p>
+        </div>
+      </div>
+      <div class="nc-review-strip nc-reveal">
+        <div class="nc-review-strip__top"><span>Customer reviews</span><span data-nc-review-count>0 shown</span></div>
+        <div class="nc-review-strip__list" data-nc-review-list></div>
+        <div class="nc-review-empty" data-nc-review-empty>
+          <span class="nc-review-empty__mark" aria-hidden="true">“</span>
+          <div><strong>No reviews added yet.</strong><p>Add only reviews you can verify, with a name and a link to the original source.</p></div>
+        </div>
+        <script type="application/json" data-nc-review-data>[]</script>
+      </div>
+    </section>
+
+    <section class="demo-section" id="service-area" aria-labelledby="area-title">
+      <div class="demo-section__grid demo-section__grid--map">
+        <div class="demo-section__copy nc-reveal">
+          <p class="nc-kicker">07 / SERVICE-AREA MAP</p>
+          <div class="demo-section__heading">
+            <h2 id="area-title">Show the area you actually serve.</h2>
+            <p>This example is centered on San Leandro. Change the coordinates and place names for your business. The map uses OpenStreetMap and needs no API key.</p>
+          </div>
+          <ul class="nc-area-list">
+            <li>San Leandro</li>
+            <li>Oakland</li>
+            <li>Hayward</li>
+            <li>Castro Valley</li>
+          </ul>
+        </div>
+        <div class="nc-map nc-reveal" data-nc-map data-lat="37.7249" data-lon="-122.1561" data-span="0.18">
+          <div class="nc-map__frame">
+            <iframe title="Map of the example San Leandro service area" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-122.3361%2C37.6349%2C-121.9761%2C37.8149&amp;layer=mapnik&amp;marker=37.7249%2C-122.1561"></iframe>
+          </div>
+          <div class="nc-map__footer"><span><i aria-hidden="true"></i> Example service area</span><a data-nc-map-link href="https://www.openstreetmap.org/?mlat=37.7249&amp;mlon=-122.1561#map=12/37.7249/-122.1561" target="_blank" rel="noopener">Open map <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="google-source" aria-labelledby="google-title">
+      <div class="demo-section__copy demo-section__copy--center nc-reveal">
+        <p class="nc-kicker">09 / GOOGLE SOURCE BUTTON</p>
+        <div class="demo-section__heading">
+          <h2 id="google-title">Let people choose your updates.</h2>
+          <p>The floating link opens Google source preferences with the domain you set. Replace <code>data-source</code> with a domain you own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="faq" aria-labelledby="faq-title">
+      <div class="demo-section__grid">
+        <div class="demo-section__copy nc-reveal">
+          <p class="nc-kicker">08 / FAQ ACCORDION</p>
+          <div class="demo-section__heading">
+            <h2 id="faq-title">Answer the next question before it is asked.</h2>
+            <p>Native details and summary elements keep the content available without JavaScript. Open one answer or several.</p>
+          </div>
+        </div>
+        <div class="nc-faq nc-reveal">
+          <details open>
+            <summary>Does the quote funnel send a message?<span aria-hidden="true">+</span></summary>
+            <div class="nc-faq__answer"><p>Not by itself. It validates the answers and builds a summary. Add an email address or phone number to create live email and text links. For a server submission, connect the form submit event to your own endpoint.</p></div>
+          </details>
+          <details>
+            <summary>Can I use my own reviews?<span aria-hidden="true">+</span></summary>
+            <div class="nc-faq__answer"><p>Yes. Add each exact review to the JSON block with its text, name, and source URL. Items missing any of those fields are not shown.</p></div>
+          </details>
+          <details>
+            <summary>What happens with reduced motion?<span aria-hidden="true">+</span></summary>
+            <div class="nc-faq__answer"><p>Rotating words stop, reveal transitions are removed, and the comparison slider stays under the visitor's control. The content remains readable.</p></div>
+          </details>
+          <details>
+            <summary>Will the page work without JavaScript?<span aria-hidden="true">+</span></summary>
+            <div class="nc-faq__answer"><p>The text, images, map, and FAQ remain available. The funnel, estimator, rotating headline, and review renderer need JavaScript for their interactive behavior.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <a class="nc-google-source" id="google-source-button" data-nc-google data-source="ari-builds.github.io" href="https://www.google.com/preferences/source?q=ari-builds.github.io" target="_blank" rel="noopener">
+    <span class="nc-google-source__icon" aria-hidden="true">G</span>
+    <span><strong>Preferred source on Google</strong><small>Add this site <b aria-hidden="true">↗</b></small></span>
+  </a>
 
   <aside class="nc-contact-bar" aria-label="Call or text" data-nc-contact>
     <div class="nc-contact-bar__inner">
