@@ -187,6 +187,68 @@
         </div>
       </div>
     </section>
+    <section class="demo-section" id="estimator" aria-labelledby="estimator-title" data-nc-estimator data-currency="USD">
+      <div class="demo-section__grid">
+        <div class="demo-section__copy nc-reveal">
+          <p class="nc-kicker">02 / COST ESTIMATOR</p>
+          <div class="demo-section__heading">
+            <h2 id="estimator-title">A total people can check themselves.</h2>
+            <p>No made-up market averages. Enter your own rate and quantity, or set defaults in the markup. The math stays visible.</p>
+          </div>
+          <p class="demo-callout"><span aria-hidden="true">i</span> This demo calculates only the numbers you enter. Taxes and a final quote are not included.</p>
+        </div>
+
+        <form class="nc-estimator nc-reveal">
+          <div class="nc-estimator__fields">
+            <label class="nc-field" for="estimate-quantity">
+              <span>Quantity</span>
+              <div class="nc-stepper">
+                <button type="button" data-nc-quantity-down aria-label="Decrease quantity">−</button>
+                <input id="estimate-quantity" name="quantity" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" required>
+                <button type="button" data-nc-quantity-up aria-label="Increase quantity">+</button>
+              </div>
+            </label>
+            <label class="nc-field" for="estimate-rate">
+              <span>Your rate per unit</span>
+              <div class="nc-money"><span aria-hidden="true">$</span><input id="estimate-rate" name="rate" type="number" min="0" step="0.01" value="0" inputmode="decimal" required></div>
+            </label>
+            <label class="nc-field" for="estimate-extras">
+              <span>Known extras <i>(optional)</i></span>
+              <div class="nc-money"><span aria-hidden="true">$</span><input id="estimate-extras" name="extras" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div>
+            </label>
+          </div>
+          <div class="nc-estimator__result">
+            <p>Planning estimate</p>
+            <output data-nc-total for="estimate-quantity estimate-rate estimate-extras" aria-live="polite">$0.00</output>
+            <p class="nc-estimator__math" data-nc-math>1 unit × $0.00 + $0.00 extras</p>
+            <a class="nc-button nc-button--dark" href="#quote" data-nc-use-estimate>Use this in a quote request <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="demo-section" id="comparison" aria-labelledby="comparison-title">
+      <div class="demo-section__copy demo-section__copy--center nc-reveal">
+        <p class="nc-kicker">05 / BEFORE AND AFTER</p>
+        <div class="demo-section__heading">
+          <h2 id="comparison-title">Drag the line. See the difference.</h2>
+          <p>Use two aligned images of the same view. The native range input supports touch, mouse, and arrow keys.</p>
+        </div>
+      </div>
+      <figure class="nc-compare nc-reveal" data-nc-compare>
+        <div class="nc-compare__stage">
+          <img class="nc-compare__after" src="assets/after.svg" width="1200" height="760" alt="Polished website layout illustration">
+          <div class="nc-compare__before">
+            <img src="assets/before.svg" width="1200" height="760" alt="Basic website layout illustration">
+          </div>
+          <span class="nc-compare__label nc-compare__label--before">Before</span>
+          <span class="nc-compare__label nc-compare__label--after">After</span>
+          <span class="nc-compare__handle" aria-hidden="true"><i>←</i><i>→</i></span>
+          <input class="nc-compare__range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare before and after" aria-valuetext="50% before, 50% after">
+        </div>
+        <figcaption>Original demo artwork, not client work. Replace both SVG files with your own aligned WebP or JPG images.</figcaption>
+      </figure>
+    </section>
   </main>
 
   <aside class="nc-contact-bar" aria-label="Call or text" data-nc-contact>

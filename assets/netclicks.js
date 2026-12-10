@@ -181,6 +181,75 @@
     });
   }
 
+  function initEstimators() {
+    document.querySelectorAll('[data-nc-estimator]').forEach((section) => {
+      const quantity = section.querySelector('[name="quantity"]');
+      const rate = section.querySelector('[name="rate"]');
+      const extras = section.querySelector('[name="extras"]');
+      const total = section.querySelector('[data-nc-total]');
+      const math = section.querySelector('[data-nc-math]');
+      const down = section.querySelector('[data-nc-quantity-down]');
+      const up = section.querySelector('[data-nc-quantity-up]');
+      const use = section.querySelector('[data-nc-use-estimate]');
+      if (!quantity || !rate || !extras || !total || !math) return;
+
+      let money;
+      try {
+        money = new Intl.NumberFormat('en-US', { style: 'currency', currency: section.dataset.currency || 'USD' });
+      } catch {
+        money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+      }
+      const numberOf = (field, fallback) => {
+        const value = Number.parseFloat(field.value);
+        return Number.isFinite(value) ? value : fallback;
+      };
+
+      const calculate = () => {
+        const count = Math.max(1, Math.round(numberOf(quantity, 1)));
+        const unitRate = Math.max(0, numberOf(rate, 0));
+        const extraCost = Math.max(0, numberOf(extras, 0));
+        const amount = (count * unitRate) + extraCost;
+        total.textContent = money.format(amount);
+        math.textContent = `${count} ${count === 1 ? 'unit' : 'units'} × ${money.format(unitRate)} + ${money.format(extraCost)} extras`;
+        return amount;
+      };
+
+      const normalize = () => {
+        quantity.value = String(Math.max(1, Math.min(9999, Math.round(numberOf(quantity, 1)))));
+        rate.value = String(Math.max(0, numberOf(rate, 0)));
+        extras.value = String(Math.max(0, numberOf(extras, 0)));
+        calculate();
+      };
+      [quantity, rate, extras].forEach((field) => {
+        field.addEventListener('input', calculate);
+        field.addEventListener('change', normalize);
+      });
+      down?.addEventListener('click', () => { quantity.value = String(Math.max(1, Math.round(numberOf(quantity, 1)) - 1)); calculate(); });
+      up?.addEventListener('click', () => { quantity.value = String(Math.min(9999, Math.round(numberOf(quantity, 1)) + 1)); calculate(); });
+      use?.addEventListener('click', () => {
+        const amount = calculate();
+        const notes = document.querySelector('#quote textarea[name="notes"]');
+        if (notes) notes.value = `Planning estimate from the component demo: ${money.format(amount)}.`;
+      });
+      calculate();
+    });
+  }
+
+  function initComparisons() {
+    document.querySelectorAll('[data-nc-compare]').forEach((compare) => {
+      const stage = compare.querySelector('.nc-compare__stage');
+      const range = compare.querySelector('.nc-compare__range');
+      if (!stage || !range) return;
+      const apply = () => {
+        const value = Number(range.value);
+        stage.style.setProperty('--nc-split', `${value}%`);
+        range.setAttribute('aria-valuetext', `${value}% before, ${100 - value}% after`);
+      };
+      range.addEventListener('input', apply);
+      apply();
+    });
+  }
+
   function initReveals() {
     const items = document.querySelectorAll('.nc-reveal');
     if (!items.length || reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -203,6 +272,8 @@
     initRotators();
     initFunnels();
     initContactBars();
+    initEstimators();
+    initComparisons();
     initReveals();
   }
 

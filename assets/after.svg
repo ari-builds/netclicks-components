@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Polished website layout illustration</title>
+  <desc id="desc">A warm, high contrast website layout with clear navigation, a strong headline, and a violet call to action.</desc>
+  <rect width="1200" height="760" fill="#f5f0e6"/>
+  <rect width="1200" height="76" fill="#fffef9"/>
+  <rect x="60" y="22" width="36" height="36" rx="11" fill="#17150f"/>
+  <path d="m71 47 7-18 7 18-7-5Z" fill="#e9e5ff"/>
+  <rect x="108" y="30" width="122" height="16" rx="5" fill="#17150f"/>
+  <rect x="694" y="33" width="60" height="10" rx="3" fill="#8e877a"/>
+  <rect x="788" y="33" width="60" height="10" rx="3" fill="#8e877a"/>
+  <rect x="882" y="33" width="60" height="10" rx="3" fill="#8e877a"/>
+  <rect x="994" y="18" width="142" height="40" rx="20" fill="#17150f"/>
+  <rect x="1024" y="33" width="82" height="10" rx="3" fill="#fffef9"/>
+  <rect x="60" y="132" width="206" height="12" rx="3" fill="#5b4bdb"/>
+  <rect x="60" y="178" width="490" height="48" rx="5" fill="#17150f"/>
+  <rect x="60" y="242" width="430" height="48" rx="5" fill="#5b4bdb"/>
+  <rect x="60" y="326" width="426" height="12" rx="3" fill="#8e877a"/>
+  <rect x="60" y="352" width="378" height="12" rx="3" fill="#8e877a"/>
+  <rect x="60" y="378" width="398" height="12" rx="3" fill="#8e877a"/>
+  <rect x="60" y="438" width="176" height="52" rx="26" fill="#5b4bdb"/>
+  <rect x="92" y="459" width="112" height="10" rx="3" fill="#fff"/>
+  <rect x="252" y="438" width="154" height="52" rx="26" fill="none" stroke="#bdb3a1" stroke-width="2"/>
+  <rect x="284" y="459" width="90" height="10" rx="3" fill="#6e675b"/>
+  <rect x="630" y="118" width="506" height="388" rx="28" fill="#5b4bdb"/>
+  <circle cx="968" cy="280" r="126" fill="#786be5"/>
+  <circle cx="968" cy="280" r="84" fill="#ec5a8a" opacity=".82"/>
+  <path d="M630 416c98-100 174-70 238-16 84 72 156 60 268-48v154H630Z" fill="#17150f" opacity=".86"/>
+  <rect x="604" y="152" width="154" height="64" rx="16" fill="#fffef9"/>
+  <circle cx="632" cy="184" r="12" fill="#d8f2e5"/>
+  <path d="m627 184 4 4 7-9" fill="none" stroke="#1f8a5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="654" y="172" width="78" height="9" rx="3" fill="#17150f"/>
+  <rect x="654" y="190" width="58" height="7" rx="3" fill="#8e877a"/>
+  <rect x="60" y="564" width="1076" height="1" fill="#dcd2c0"/>
+  <g fill="#fffef9" stroke="#dcd2c0">
+    <rect x="60" y="606" width="338" height="98" rx="18"/>
+    <rect x="429" y="606" width="338" height="98" rx="18"/>
+    <rect x="798" y="606" width="338" height="98" rx="18"/>
+  </g>
+  <g>
+    <circle cx="94" cy="640" r="16" fill="#e9e5ff"/>
+    <rect x="124" y="628" width="156" height="12" rx="3" fill="#17150f"/>
+    <rect x="124" y="654" width="210" height="10" rx="3" fill="#a39a8b"/>
+    <circle cx="463" cy="640" r="16" fill="#fce4ed"/>
+    <rect x="493" y="628" width="156" height="12" rx="3" fill="#17150f"/>
+    <rect x="493" y="654" width="210" height="10" rx="3" fill="#a39a8b"/>
+    <circle cx="832" cy="640" r="16" fill="#d8f2e5"/>
+    <rect x="862" y="628" width="156" height="12" rx="3" fill="#17150f"/>
+    <rect x="862" y="654" width="210" height="10" rx="3" fill="#a39a8b"/>
+  </g>
+</svg>
