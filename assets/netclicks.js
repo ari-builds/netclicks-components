@@ -39,6 +39,148 @@
     });
   }
 
+  function initFunnels() {
+    document.querySelectorAll('[data-nc-funnel]').forEach((section) => {
+      const form = section.querySelector('form');
+      if (!form) return;
+      const steps = [...section.querySelectorAll('[data-nc-step]')];
+      const next = section.querySelector('[data-nc-next]');
+      const back = section.querySelector('[data-nc-back]');
+      const actions = section.querySelector('.nc-funnel__actions');
+      const summary = section.querySelector('[data-nc-summary]');
+      const progressText = section.querySelector('[data-nc-progress-text]');
+      const progressBar = section.querySelector('[data-nc-progress-bar]');
+      const copyButton = section.querySelector('[data-nc-copy]');
+      const mail = section.querySelector('[data-nc-mail]');
+      const text = section.querySelector('[data-nc-text]');
+      const configNote = section.querySelector('[data-nc-config-note]');
+      let current = 0;
+      let requestText = '';
+
+      const errorFor = (step) => step.querySelector('[data-nc-error]');
+      const validate = (step) => {
+        const required = [...step.querySelectorAll('[required]')];
+        const valid = required.every((field) => {
+          if (field.type === 'radio') return step.querySelector(`input[name="${field.name}"]:checked`);
+          return field.value.trim() !== '';
+        });
+        const error = errorFor(step);
+        if (error) error.hidden = valid;
+        return valid;
+      };
+
+      const showStep = (index, focus = true) => {
+        current = index;
+        steps.forEach((step, stepIndex) => {
+          step.hidden = stepIndex !== current;
+          step.setAttribute('aria-hidden', String(stepIndex !== current));
+          const error = errorFor(step);
+          if (error) error.hidden = true;
+        });
+        back.hidden = current === 0;
+        next.textContent = current === steps.length - 1 ? 'Build request summary' : 'Next';
+        progressText.textContent = `Step ${current + 1} of ${steps.length}`;
+        progressBar.style.width = `${((current + 1) / steps.length) * 100}%`;
+        if (focus) {
+          const first = steps[current].querySelector('input:not([type="radio"]), select, textarea, input[type="radio"]');
+          first?.focus({ preventScroll: true });
+        }
+      };
+
+      const finish = () => {
+        if (!validate(steps[current])) return;
+        const values = new FormData(form);
+        const labels = { work: 'Work', priority: 'Priority', notes: 'Notes', name: 'Name', contact: 'Contact' };
+        const list = summary.querySelector('dl');
+        list.replaceChildren();
+        const lines = [];
+        Object.entries(labels).forEach(([key, label]) => {
+          const value = values.get(key);
+          if (!value) return;
+          const term = document.createElement('dt');
+          const detail = document.createElement('dd');
+          term.textContent = label;
+          detail.textContent = value;
+          list.append(term, detail);
+          lines.push(`${label}: ${value}`);
+        });
+        requestText = `Quote request\n\n${lines.join('\n')}`;
+        steps.forEach((step) => { step.hidden = true; step.setAttribute('aria-hidden', 'true'); });
+        actions.hidden = true;
+        summary.hidden = false;
+        progressText.textContent = 'Request ready';
+        progressBar.style.width = '100%';
+        copyButton.focus({ preventScroll: true });
+
+        const email = section.dataset.ncEmail?.trim();
+        const phone = section.dataset.ncPhone?.replace(/[^+\d]/g, '');
+        if (email) {
+          mail.hidden = false;
+          mail.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(requestText)}`;
+        }
+        if (phone) {
+          text.hidden = false;
+          text.href = `sms:${phone}?&body=${encodeURIComponent(requestText)}`;
+        }
+        configNote.hidden = Boolean(email || phone);
+      };
+
+      next.addEventListener('click', () => {
+        if (!validate(steps[current])) return;
+        if (current === steps.length - 1) finish();
+        else showStep(current + 1);
+      });
+      back.addEventListener('click', () => showStep(current - 1));
+      form.addEventListener('submit', (event) => { event.preventDefault(); finish(); });
+      copyButton.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(requestText);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          const helper = document.createElement('textarea');
+          helper.value = requestText;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          try { copied = document.execCommand('copy'); } catch { copied = false; }
+          helper.remove();
+        }
+        copyButton.textContent = copied ? 'Copied' : 'Select and copy';
+        window.setTimeout(() => { copyButton.textContent = 'Copy summary'; }, 1800);
+      });
+      showStep(0, false);
+    });
+  }
+
+  function initContactBars() {
+    document.querySelectorAll('[data-nc-contact]').forEach((bar) => {
+      const phone = bar.dataset.ncPhone?.replace(/[^+\d]/g, '');
+      const call = bar.querySelector('[data-nc-call]');
+      const text = bar.querySelector('[data-nc-text]');
+      const note = bar.querySelector('[data-nc-contact-note]');
+      if (!phone) {
+        [call, text].forEach((link) => {
+          link.setAttribute('aria-disabled', 'true');
+          link.removeAttribute('href');
+          link.addEventListener('click', (event) => event.preventDefault());
+        });
+        note.hidden = false;
+        return;
+      }
+      call.href = `tel:${phone}`;
+      text.href = `sms:${phone}?&body=${encodeURIComponent('Hi, I have a question about my project.')}`;
+      note.hidden = true;
+    });
+  }
+
   function initReveals() {
     const items = document.querySelectorAll('.nc-reveal');
     if (!items.length || reduceMotion.matches || !('IntersectionObserver' in window)) {
@@ -59,6 +201,8 @@
 
   function init() {
     initRotators();
+    initFunnels();
+    initContactBars();
     initReveals();
   }
 

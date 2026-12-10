@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Plain HTML, CSS, and JavaScript components for local service websites.">
   <title>NetClicks Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/netclicks.css">
   <script src="assets/netclicks.js" defer></script>
 </head>
@@ -80,8 +83,131 @@
       </ol>
     </section>
 
-    <!-- Component demos are added below. -->
+    <section class="demo-section" id="quote" aria-labelledby="quote-title" data-nc-funnel>
+      <div class="demo-section__grid">
+        <div class="demo-section__copy nc-reveal">
+          <p class="nc-kicker">01 / QUOTE FUNNEL</p>
+          <div class="demo-section__heading">
+            <h2 id="quote-title">Three quick questions. A clear request.</h2>
+            <p>People leave when forms feel long. This funnel asks one thing at a time, then writes the request in plain language.</p>
+          </div>
+          <ol class="demo-checklist">
+            <li><b>Pick the work.</b><span>One choice is enough to start.</span></li>
+            <li><b>Say what matters.</b><span>Skip anything you are not sure about.</span></li>
+            <li><b>Leave one way to reach you.</b><span>Phone or email works.</span></li>
+          </ol>
+        </div>
+
+        <form class="nc-funnel nc-reveal" novalidate>
+          <div class="nc-funnel__head">
+            <p aria-live="polite" data-nc-progress-text>Step 1 of 3</p>
+            <div class="nc-progress" aria-hidden="true"><span data-nc-progress-bar></span></div>
+          </div>
+
+          <fieldset class="nc-funnel__step" data-nc-step>
+            <legend>What kind of work do you need?</legend>
+            <div class="nc-choice-grid">
+              <label class="nc-choice">
+                <input type="radio" name="work" value="Repair" required>
+                <span class="nc-choice__body"><b>Repair</b><small>Something is broken.</small></span>
+              </label>
+              <label class="nc-choice">
+                <input type="radio" name="work" value="Install">
+                <span class="nc-choice__body"><b>Install</b><small>You are adding something.</small></span>
+              </label>
+              <label class="nc-choice">
+                <input type="radio" name="work" value="Clean or maintain">
+                <span class="nc-choice__body"><b>Clean or maintain</b><small>Keep it working well.</small></span>
+              </label>
+              <label class="nc-choice">
+                <input type="radio" name="work" value="Not sure yet">
+                <span class="nc-choice__body"><b>Not sure yet</b><small>Describe it in your own words.</small></span>
+              </label>
+            </div>
+            <p class="nc-error" data-nc-error hidden>Choose one option to continue.</p>
+          </fieldset>
+
+          <fieldset class="nc-funnel__step" data-nc-step hidden>
+            <legend>Which detail matters most right now?</legend>
+            <label class="nc-field">
+              <span>Priority</span>
+              <select name="priority" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>It stopped working</option>
+                <option>It needs to last longer</option>
+                <option>It should look better</option>
+                <option>I want it done before a date</option>
+              </select>
+            </label>
+            <label class="nc-field">
+              <span>Anything else we should know? <i>(optional)</i></span>
+              <textarea name="notes" rows="3"></textarea>
+            </label>
+            <p class="nc-error" data-nc-error hidden>Choose a priority to continue.</p>
+          </fieldset>
+
+          <fieldset class="nc-funnel__step" data-nc-step hidden>
+            <legend>Where should we send your request summary?</legend>
+            <label class="nc-field">
+              <span>Your name</span>
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="nc-field">
+              <span>Phone or email</span>
+              <input type="text" name="contact" autocomplete="email" required>
+            </label>
+            <p class="nc-error" data-nc-error hidden>Add your name and a phone number or email address.</p>
+          </fieldset>
+
+          <div class="nc-funnel__actions">
+            <button class="nc-button nc-button--light" type="button" data-nc-back hidden>Back</button>
+            <button class="nc-button nc-button--dark" type="button" data-nc-next>Next</button>
+          </div>
+
+          <div class="nc-funnel__summary" data-nc-summary hidden aria-live="polite">
+            <h3>Your request summary</h3>
+            <dl></dl>
+            <div class="nc-funnel__summary-actions">
+              <button class="nc-button nc-button--lime" type="button" data-nc-copy>Copy summary</button>
+              <a class="nc-button nc-button--dark" data-nc-mail hidden>Open email</a>
+              <a class="nc-button nc-button--light" data-nc-text hidden>Open text</a>
+            </div>
+            <p class="nc-note" data-nc-config-note hidden>Demo only. Add <code>data-nc-email</code> or <code>data-nc-phone</code> on the section to turn email and text into live links.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="demo-section demo-section--tight" id="contact-bar" aria-labelledby="contact-title">
+      <div class="demo-section__copy demo-section__copy--center nc-reveal">
+        <p class="nc-kicker">03 / STICKY CONTACT BAR</p>
+        <div class="demo-section__heading">
+          <h2 id="contact-title">Call and text stay one tap away.</h2>
+          <p>The bar stays fixed at the bottom on phones and desktops. Set one phone number and both buttons work.</p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <aside class="nc-contact-bar" aria-label="Call or text" data-nc-contact>
+    <div class="nc-contact-bar__inner">
+      <div class="nc-contact-bar__copy">
+        <strong>Questions before you start?</strong>
+        <span>Call or text from here.</span>
+      </div>
+      <div class="nc-contact-bar__actions">
+        <a class="nc-button nc-button--dark" data-nc-call>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8c.6-.6 1.5-.5 2 .1l2 2.5c.5.6.4 1.4-.1 2l-1.1 1.2c1 2 2.7 3.7 4.7 4.7l1.2-1.1c.6-.5 1.4-.6 2-.1l2.5 2c.6.5.7 1.4.1 2l-1.2 1.2c-.8.8-2 1.1-3.1.7-4.2-1.4-7.5-4.7-8.9-8.9-.4-1.1-.1-2.3.7-3.1l1.1-1.3Z" fill="currentColor"/></svg>
+          Call
+        </a>
+        <a class="nc-button nc-button--lime" data-nc-text>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Text
+        </a>
+      </div>
+    </div>
+    <p class="nc-note nc-contact-bar__note" data-nc-contact-note hidden>Demo only: add <code>data-nc-phone</code> to make these buttons live.</p>
+  </aside>
 
   <footer class="demo-footer">
     <a class="demo-brand" href="#top"><span class="demo-brand__mark" aria-hidden="true">N</span><span>NetClicks<span class="demo-brand__light"> / components</span></span></a>
